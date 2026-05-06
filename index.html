@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marika | Prothésiste Angulaire à Domicile</title>
+    <style>
+        /* Reset et variables */
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --dark: #2d3436;
+            --light: #f5f6fa;
+            --accent: #fd79a8;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding-top: 80px;
+        }
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: var(--accent);
+        }
+        /* Services */
+        .services {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+        .services h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        .service-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .service-card p {
+            color: #666;
+        }
+        /* Tarifs */
+        .tarifs {
+            padding: 80px 0;
+        }
+        .tarifs h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+        .tarif-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+            max-width: 800px;
+        }
+        .tarif-table th, .tarif-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .tarif-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+        .tarif-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        /* À propos */
+        .about {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        .about-img {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .about-text {
+            flex: 1;
+        }
+        .about-text h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        /* Contact */
+        .contact {
+            padding: 80px 0;
+        }
+        .contact h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .form-group textarea {
+            height: 150px;
+        }
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-content {
+                flex-direction: column;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Marika Prothésiste</div>
+                <div class="nav-links">
+                    <a href="#services">Services</a>
+                    <a href="#tarifs">Tarifs</a>
+                    <a href="#apropos">À propos</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Prothésiste Angulaire à Domicile</h1>
+                <p>Des solutions sur mesure pour votre confort et votre mobilité, chez vous, avec Marika.</p>
+                <a href="#contact" class="btn">Prendre rendez-vous</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Nos Services</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <h3>Pose de Prothèses Angulaires</h3>
+                    <p>Fabrication et ajustement de prothèses angulaires personnalisées pour une mobilité optimale.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Suivi Post-Opératoire</h3>
+                    <p>Accompagnement après une amputation pour un retour à la vie quotidienne en toute sérénité.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Rééducation et Conseils</h3>
+                    <p>Séances de rééducation et conseils pour bien vivre avec votre prothèse.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Réparation et Entretien</h3>
+                    <p>Maintenance régulière de votre prothèse pour une durée de vie prolongée.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Essayage à Domicile</h3>
+                    <p>Service d'essayage et d'ajustement directement chez vous, sans déplacement.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Formation Utilisateur</h3>
+                    <p>Apprenez à utiliser et entretenir votre prothèse en toute autonomie.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tarifs" class="tarifs">
+        <div class="container">
+            <h2>Nos Tarifs</h2>
+            <table class="tarif-table">
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Prix</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Consultation initiale à domicile</td>
+                        <td>120 €</td>
+                    </tr>
+                    <tr>
+                        <td>Pose de prothèse angulaire (forfait de base)</td>
+                        <td>1 800 € - 3 500 €</td>
+                    </tr>
+                    <tr>
+                        <td>Suivi post-opératoire (3 séances)</td>
+                        <td>450 €</td>
+                    </tr>
+                    <tr>
+                        <td>Réparation mineure</td>
+                        <td>80 € - 200 €</td>
+                    </tr>
+                    <tr>
+                        <td>Rééducation (par séance)</td>
+                        <td>70 €</td>
+                    </tr>
+                    <tr>
+                        <td>Entretien annuel</td>
+                        <td>150 €</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="text-align: center; margin-top: 20px; color: #666;">*Les tarifs sont indicatifs et peuvent varier selon les besoins spécifiques.</p>
+        </div>
+    </section>
+
+    <section id="apropos" class="about">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 50px; color: var(--primary);">À propos de Marika</h2>
+            <div class="about-content">
+                <div class="about-img">
+                    <!-- Image libre de droit à remplacer -->
+                    <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Marika, prothésiste angulaire">
+                </div>
+                <div class="about-text">
+                    <p>Diplômée en prothèse orthopédique depuis plus de 10 ans, <strong>Marika</strong> a choisi de se spécialiser dans les prothèses angulaires pour offrir à ses patients une solution adaptée à leurs besoins uniques. Passionnée par son métier, elle met un point d'honneur à allier <strong>technologie de pointe</strong> et <strong>approche humaine</strong>.</p>
+                    <p>Son engagement : vous accompagner avec bienveillance et professionnalisme, du premier contact à la rééducation, en passant par la fabrication sur mesure de votre prothèse.</p>
+                    <p><strong>Interventions à domicile</strong> sur toute la région [à préciser] pour plus de confort et de simplicité.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Contactez-moi</h2>
+            <div class="contact-form">
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="nom">Nom</label>
+                        <input type="text" id="nom" name="nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telephone">Téléphone</label>
+                        <input type="tel" id="telephone" name="telephone">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn">Envoyer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">Mentions légales</a>
+                <a href="#">Politique de confidentialité</a>
+                <a href="#">FAQ</a>
+            </div>
+            <p>&copy; 2026 Marika Prothésiste Angulaire. Tous droits réservés.</p>
+        </div>
+    </footer>
+</body>
+</html>
